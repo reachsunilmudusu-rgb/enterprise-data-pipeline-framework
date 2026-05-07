@@ -1,0 +1,21 @@
+transaction_id,customer_id,customer_name,age,email,product_category,amount,currency,transaction_date,status
+TXN001,C001,Alice Johnson,34,alice.j@email.com,Electronics,299.99,USD,2022-11-01,completed
+TXN002,C002,Bob Smith,28,bob.s@email.com,Clothing,85.50,USD,2022-11-02,completed
+TXN003,C003,Carol Davis,,carol.d@email.com,Food,42.00,USD,2022-11-02,pending
+TXN004,C004,David Lee,45,david.l@email.com,Sports,155.75,USD,2022-11-03,completed
+TXN005,C005,Eve Martinez,31,eve.m@email.com,Books,29.99,USD,2022-11-03,failed
+TXN006,C006,Frank Wilson,52,frank.w@email.com,Electronics,499.00,USD,2022-11-04,completed
+TXN007,C007,Grace Brown,26,grace.b@email.com,Clothing,120.00,USD,2022-11-04,completed
+TXN008,C008,Henry Taylor,38,henry.t@email.com,Food,67.50,USD,2022-11-05,pending
+TXN009,C009,Iris Anderson,44,iris.a@email.com,Sports,89.99,USD,2022-11-05,completed
+TXN010,C010,James Thomas,29,james.t@email.com,Books,19.99,USD,2022-11-06,completed
+TXN011,C011,Karen White,57,karen.w@email.com,Electronics,749.99,USD,2022-11-07,completed
+TXN012,C012,Liam Harris,33,liam.h@email.com,Clothing,95.00,USD,2022-11-07,failed
+TXN013,C013,Mia Jackson,41,mia.j@email.com,Food,55.25,USD,2022-11-08,completed
+TXN014,C014,Noah Martin,36,noah.m@email.com,Sports,210.00,USD,2022-11-08,pending
+TXN015,C015,Olivia Garcia,25,olivia.g@email.com,Books,34.99,USD,2022-11-09,completed
+TXN016,C016,Paul Rodriguez,48,paul.r@email.com,Electronics,1299.00,USD,2022-11-09,completed
+TXN017,C017,Quinn Lewis,30,quinn.l@email.com,Clothing,72.00,USD,2022-11-10,completed
+TXN018,C018,Rachel Walker,43,rachel.w@email.com,Food,88.75,USD,2022-11-10,pending
+TXN019,C019,Samuel Hall,27,samuel.h@email.com,Sports,145.50,USD,2022-11-11,completed
+TXN020,C020,Tina Nguyen,35,tina.n@email.com,Electronics,399.99,USD,2022-11-11,completed

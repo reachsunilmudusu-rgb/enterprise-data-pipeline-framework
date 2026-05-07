@@ -1,0 +1,90 @@
+pipeline_name: customer_transactions
+version: "1.0"
+
+ingestion:
+  source_type: csv
+  delimiter: ","
+  encoding: utf-8
+  has_header: true
+
+validation:
+  required_columns:
+    - transaction_id
+    - customer_id
+    - amount
+    - transaction_date
+    - status
+  column_schemas:
+    - name: transaction_id
+      dtype: string
+      nullable: false
+    - name: customer_id
+      dtype: string
+      nullable: false
+    - name: customer_name
+      dtype: string
+      nullable: true
+    - name: age
+      dtype: integer
+      nullable: true
+      min_value: 18
+      max_value: 100
+    - name: amount
+      dtype: float
+      nullable: false
+      min_value: 0.0
+      max_value: 50000.0
+    - name: status
+      dtype: string
+      nullable: false
+      allowed_values:
+        - completed
+        - pending
+        - failed
+    - name: product_category
+      dtype: string
+      nullable: true
+      allowed_values:
+        - Electronics
+        - Clothing
+        - Food
+        - Sports
+        - Books
+  max_null_rate: 0.20
+
+transformation:
+  rules:
+    - type: rename
+      params:
+        columns:
+          customer_name: full_name
+    - type: cast
+      params:
+        column: age
+        dtype: integer
+    - type: uppercase
+      params:
+        column: currency
+    - type: derive
+      params:
+        output_column: amount_usd
+        expression: "amount * 1.0"
+    - type: filter
+      params:
+        column: status
+        operator: in
+        value:
+          - completed
+          - pending
+
+quality:
+  min_completeness_score: 75.0
+  min_uniqueness_score: 75.0
+  min_overall_score: 70.0
+  key_columns:
+    - transaction_id
+
+storage:
+  metadata_db_path: ":memory:"
+  lineage_db_path: ":memory:"
+  audit_db_path: ":memory:"
